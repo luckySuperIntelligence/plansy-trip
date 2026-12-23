@@ -1,0 +1,56 @@
+Performing Streamed Install
+Success
+versionName=124.0.6367.219
+    versionName=124.0.6367.219
+TotalTime: 2279 WaitTime: 2290 Complete
+PASS page opened 
+["Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",true,412,842,2.625,true,"0px"]
+PASS sign-up page 
+PASS home opened 
+allow tapped true
+PASS reminders are waiting in the phone [24,[["Last day of New Year in Goa","Sun Jan 03 17:00:00 UTC 2027"],["Settle up for New Year in Goa","Wed Jan 06 11:00:00 UTC 2027"],["Happy journey, Ravi","Wed Dec 30 08:00:00 UTC 2026"],["Your New Year in Goa film is waiting","Tue Jan 05 18:30:00 UTC 2027"]]]
+tray ["Internet, AndroidWifi","Internet","Bluetooth, On","Bluetooth","Flashlight, Off","Flashlight","Do Not Disturb, Off","Do Not Disturb","Plansy Trip","6","Meera finished Stay","The rooms for New Year in Goa are booked. Have a look.","Meera invited you to New Year in Goa","See the plan, then say yes or no.","Tomorrow: Book timed tickets","Places, New Year in Goa","Three sleeps to New Year in Goa","Tickets, papers, chargers. Tick them off tonight.","Has Arjun started packing?","Be honest. Tick the packing list.","Silent","Android System","2","AT Translated Set 2 keyboard configured","Keyboard layout set to English (US). Tap to change.","Serial console enabled","Performance is impacted. To disable, check bootloader.","Manage","Clear all","6:50"]
+NotificationRecord(0x00a6eff1: pkg=com.plansytrip.test user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|com.plansytrip.test|2147483647|ranker_group|10209|ranker_group: Notification(channel=job shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY color=0xff2447f0 groupKey=ranker_group vis=PRIVATE))
+    NotificationRecord(0x0dedc944: pkg=com.plansytrip.test user=UserHandle{0} id=2138051772 tag=null importance=4 key=0|com.plansytrip.test|2138051772|null|10209: Notification(channel=grp shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0xff2447f0 vis=PRIVATE))
+                android.title=String (Meera finished Stay)
+    NotificationRecord(0x09a035b0: pkg=com.plansytrip.test user=UserHandle{0} id=2138051771 tag=null importance=4 key=0|com.plansytrip.test|2138051771|null|10209: Notification(channel=inv shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0xff2447f0 vis=PRIVATE))
+                android.title=String (Meera invited you to New Year in Goa)
+    NotificationRecord(0x06cafcdc: pkg=com.plansytrip.test user=UserHandle{0} id=2138051770 tag=null importance=4 key=0|com.plansytrip.test|2138051770|null|10209: Notification(channel=job shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0xff2447f0 vis=PRIVATE))
+                android.title=String (Tomorrow: Book timed tickets)
+    NotificationRecord(0x0da67f6b: pkg=com.plansytrip.test user=UserHandle{0} id=2138051769 tag=null importance=4 key=0|com.plansytrip.test|2138051769|null|10209: Notification(channel=trip shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0xff2447f0 vis=PRIVATE))
+                android.title=String (Three sleeps to New Year in Goa)
+    NotificationRecord(0x0e2ba747: pkg=com.plansytrip.test user=UserHandle{0} id=2138051774 tag=null importance=3 key=0|com.plansytrip.test|2138051774|null|10209: Notification(channel=fun shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0xff2447f0 vis=PRIVATE))
+                android.title=String (Has Arjun started packing?)
+    NotificationRecord(0x0cf170e3: pkg=com.plansytrip.test user=UserHandle{0} id=2138051773 tag=null importance=3 key=0|com.plansytrip.test|2138051773|null|10209: Notification(channel=pts shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0xff2447f0 vis=PRIVATE))
+                android.title=String (Best picture of today?)
+PASS messages arrived while the app was closed 
+app closed true
+message Best picture of today?
+PASS reconnected 
+now #trip-t6yycgn-memories
+PASS a tap opens its page #trip-t6yycgn-memories
+PASS back goes one page back #home
+PASS back on home leaves the app 
+PASS opens again 
+PASS still logged in 
+trip t6yycgn
+samples 1
+PASS sample pictures added 
+time 1
+make 1
+PASS film made on the phone 16s  Your film is ready  DownloadInstagramWhatsAppFacebook
+total 4704
+-rwxrwx--- 1 u0_a197 media_rw 4809129 2026-12-23 18:52 New Year in Goa memories.webm
+FAIL film is in the gallery 
+PASS no errors in the pages []
+phone log
+--------- beginning of main
+12-23 18:48:47.859  2072  2211 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.plansytrip.test/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-23 18:48:47.859  2072  2211 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-23 18:48:47.859  2072  2211 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.plansytrip.test/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-23 18:48:47.860  2072  2211 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-23 18:49:34.393  1605  3972 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.google.android.googlequicksearchbox/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-23 18:49:34.393  1605  3972 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-23 18:50:42.341  4419  4497 E chromium: [1223/185042.337404:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-23 18:51:51.262  4807  4828 E chromium: [1223/185151.262139:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+1 problems

@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Plansy Trip test build
+V2 Signer: certificate SHA-256 digest: 55c7998e051effc972afe327e3b107f3c56621c6735300f49522e42d3e9dec4c
+V2 Signer: certificate SHA-1 digest: 30411a667bdfba65853a1aadf450cea090e0ef44
+V2 Signer: certificate MD5 digest: 876556ede601e6fa58894dbf51433e63
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 3072
+V2 Signer: public key SHA-256 digest: f5e78d51954b79685b4c63a3bb73aa03e1258fd838a4165afc86aa77670af3d8
+V2 Signer: public key SHA-1 digest: ebdf4c2a248d084978869b3b422106b789b34af6
+V2 Signer: public key MD5 digest: 973728c78d6622109167eea3d4ea3013
