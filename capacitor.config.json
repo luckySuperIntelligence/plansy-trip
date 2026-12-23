@@ -1,0 +1,1 @@
+{"appId":"com.plansytrip.test","appName":"Plansy Trip","webDir":"www","backgroundColor":"#ffffff","loggingBehavior":"none","android":{"webContentsDebuggingEnabled":false,"allowMixedContent":false,"minWebViewVersion":100},"plugins":{"SystemBars":{"insetsHandling":"css","initialViewportFitValueHint":"cover"}}}
