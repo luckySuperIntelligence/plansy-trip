@@ -22,13 +22,14 @@ try{Object.defineProperty(navigator,'wakeLock',{value:wl,configurable:true})}cat
 const CH={trip:['Trip countdown',4],job:['Your tasks',4],inv:['Invites',4],grp:['Group updates',4],pts:['Memories and points',3],fun:['Fun ideas',3],acc:['Your account',3]};
 const chans=Promise.all(Object.entries(CH).map(([id,[name,importance]])=>LN.createChannel({id,name,importance,visibility:0,lights:true}).catch(()=>{})));
 const item=x=>({id:x.id,title:x.t,body:x.b,largeBody:x.b,channelId:x.c,smallIcon:'ic_stat_plansy',iconColor:'#2447F0',schedule:{at:new Date(x.at),allowWhileIdle:true},isExactNotification:true,autoCancel:true,extra:{to:x.to,k:x.k}});
+const IOS=Capacitor.getPlatform()=='ios';// an iPhone keeps at most 64 waiting messages
 const TEST=2100000000;let last='',busy=Promise.resolve();
 const allowed=async()=>(await LN.checkPermissions()).display=='granted';
 window.NATIVE={
   allowed,ask:async()=>await allowed()||(await LN.requestPermissions()).display=='granted',
   settings:()=>Phone.settings(),
   // replaces everything that waits on the phone with the newest list
-  plan:L=>{const key=JSON.stringify(L);if(key==last)return busy;last=key;return busy=busy.then(async()=>{await chans;const P=(await LN.getPending()).notifications.filter(n=>n.id<TEST);if(P.length)await LN.cancel({notifications:P.map(n=>({id:n.id}))});if(L.length&&await allowed())await LN.schedule({notifications:L.map(item)})}).catch(()=>{last=''})},
+  plan:L=>{if(IOS)L=L.slice(0,54);const key=JSON.stringify(L);if(key==last)return busy;last=key;return busy=busy.then(async()=>{await chans;const P=(await LN.getPending()).notifications.filter(n=>n.id<TEST);if(P.length)await LN.cancel({notifications:P.map(n=>({id:n.id}))});if(L.length&&await allowed())await LN.schedule({notifications:L.map(item)})}).catch(()=>{last=''})},
   test:async L=>{await chans;await LN.schedule({notifications:L.map((x,i)=>item({...x,id:TEST+(Date.now()/1e3+i|0)%4e7}))})},
   pending:async()=>(await LN.getPending()).notifications,
   // rings while the app is open: the page shows its own message instead

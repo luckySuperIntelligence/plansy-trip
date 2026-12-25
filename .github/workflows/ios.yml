@@ -1,0 +1,58 @@
+name: iPhone test app
+on:
+  push:
+    branches: [ios]
+permissions:
+  contents: write
+concurrency:
+  group: ios
+  cancel-in-progress: true
+jobs:
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: iphone-web, path: webapp }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Prepare
+        run: |
+          mkdir -p out
+          X=$(ls -d /Applications/Xcode_2*.app | grep -vi beta | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version | tee out/xcode.txt
+          npm ci && npx cap sync ios 2>&1 | tee out/sync.txt
+          node tools/iphone.mjs
+      - name: Build the app for iPhone
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build MARKETING_VERSION=0.1 CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build 2>&1 | tee out/build.txt | grep -E "error|warning: unre|BUILD" | tail -40
+          mkdir -p ipa/Payload && cp -R build/Build/Products/Release-iphoneos/App.app ipa/Payload/
+          (cd ipa && zip -qry ../out/PlansyTrip-iPhone.ipa Payload) && ls -la out/*.ipa
+      - name: Build the copy for the virtual iPhone
+        run: |
+          set -o pipefail
+          node tools/iphone.mjs test 2>/dev/null || (npx cap copy ios && node tools/iphone.mjs test)
+          plutil -insert NSAppTransportSecurity -json '{"NSAllowsLocalNetworking":true}' ios/App/App/Info.plist
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath buildsim CODE_SIGNING_ALLOWED=NO build 2>&1 | tee out/buildsim.txt | grep -E "error|BUILD" | tail -20
+          brew tap wix/brew >/dev/null 2>&1; brew trust wix/brew >/dev/null 2>&1; brew install applesimutils 2>&1 | tail -2 || true
+      - name: Try both versions on a virtual iPhone
+        id: check
+        continue-on-error: true
+        timeout-minutes: 45
+        run: node test/iphone.mjs "$PWD/buildsim/Build/Products/Release-iphonesimulator/App.app" "$PWD/webapp"
+      - name: Keep the results for reading
+        if: always()
+        run: |
+          echo "check: ${{ steps.check.outcome }}, run ${{ github.run_number }}" > out/result.txt
+          tail -c 200000 out/build.txt > out/b && mv out/b out/build.txt || true
+          rm -rf /tmp/r && mkdir /tmp/r && cp -R out/. /tmp/r && rm -f /tmp/r/*.ipa && cd /tmp/r
+          git init -q -b check-ios && git config user.name "Plansy build" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Results of iPhone build ${{ github.run_number }}"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}" check-ios
+      - name: Put the iPhone file on its own download page
+        run: |
+          gh release view ios-test >/dev/null 2>&1 || gh release create ios-test --target ios --prerelease --latest=false --title "Plansy Trip test app for iPhone" --notes "Not signed by Apple, so it cannot be installed by tapping it. Needs iOS 17.5 or newer. Not finished yet."
+          gh release upload ios-test out/PlansyTrip-iPhone.ipa --clobber
