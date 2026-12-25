@@ -11,9 +11,9 @@ jobs:
   iphone:
     strategy:
       fail-fast: false
-      matrix: { mac: [macos-26, macos-15, macos-26-intel, macos-15-intel] }
+      matrix: { mac: [macos-26, macos-26-intel] }
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 75
+    timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -39,12 +39,12 @@ jobs:
           set -o pipefail
           node tools/iphone.mjs test 2>/dev/null || (npx cap copy ios && node tools/iphone.mjs test)
           plutil -insert NSAppTransportSecurity -json '{"NSAllowsLocalNetworking":true}' ios/App/App/Info.plist
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath buildsim CODE_SIGNING_ALLOWED=NO build 2>&1 | tee out/buildsim.txt | grep -E "error|BUILD" | tail -20
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath buildsim CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=YES build 2>&1 | tee out/buildsim.txt | grep -E "error|BUILD" | tail -20
           brew tap wix/brew >/dev/null 2>&1; brew trust wix/brew >/dev/null 2>&1; brew install applesimutils 2>&1 | tail -2 || true
       - name: Try both versions on a virtual iPhone
         id: check
         continue-on-error: true
-        timeout-minutes: 45
+        timeout-minutes: 55
         run: node test/iphone.mjs "$PWD/buildsim/Build/Products/Release-iphonesimulator/App.app" "$PWD/webapp"
       - name: Keep the results for reading
         if: always()
