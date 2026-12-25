@@ -9,7 +9,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   iphone:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix: { mac: [macos-26, macos-15-intel] }
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 75
     env:
       GH_TOKEN: ${{ github.token }}
@@ -49,9 +52,9 @@ jobs:
           echo "check: ${{ steps.check.outcome }}, run ${{ github.run_number }}" > out/result.txt
           tail -c 200000 out/build.txt > out/b && mv out/b out/build.txt || true
           rm -rf /tmp/r && mkdir /tmp/r && cp -R out/. /tmp/r && rm -f /tmp/r/*.ipa && cd /tmp/r
-          git init -q -b check-ios && git config user.name "Plansy build" && git config user.email "actions@users.noreply.github.com"
+          git init -q -b check-${{ matrix.mac }} && git config user.name "Plansy build" && git config user.email "actions@users.noreply.github.com"
           git add -A && git commit -qm "Results of iPhone build ${{ github.run_number }}"
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}" check-ios
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}" check-${{ matrix.mac }}
       - name: Put the iPhone file on its own download page
         run: |
           gh release view ios-test >/dev/null 2>&1 || gh release create ios-test --target ios --prerelease --latest=false --title "Plansy Trip test app for iPhone" --notes "Not signed by Apple, so it cannot be installed by tapping it. Needs iOS 17.5 or newer. Not finished yet."
