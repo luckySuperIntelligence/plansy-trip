@@ -11,7 +11,7 @@ jobs:
   iphone:
     strategy:
       fail-fast: false
-      matrix: { mac: [macos-26, macos-26-intel] }
+      matrix: { mac: [macos-26, macos-26-intel, macos-15, macos-15-intel] }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 90
     env:
@@ -29,12 +29,14 @@ jobs:
           npm ci && npx cap sync ios 2>&1 | tee out/sync.txt
           node tools/iphone.mjs
       - name: Build the app for iPhone
+        timeout-minutes: 15
         run: |
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build MARKETING_VERSION=0.1 CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build 2>&1 | tee out/build.txt | grep -E "error|warning: unre|BUILD" | tail -40
           mkdir -p ipa/Payload && cp -R build/Build/Products/Release-iphoneos/App.app ipa/Payload/
           (cd ipa && zip -qry ../out/PlansyTrip-iPhone.ipa Payload) && ls -la out/*.ipa
       - name: Build the copy for the virtual iPhone
+        timeout-minutes: 15
         run: |
           set -o pipefail
           node tools/iphone.mjs test 2>/dev/null || (npx cap copy ios && node tools/iphone.mjs test)
