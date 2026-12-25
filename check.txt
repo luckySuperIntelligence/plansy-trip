@@ -1,0 +1,24 @@
+virtual phone: iPhone 17, iOS-26-5
+installed
+notifications allowed
+FAIL the app did not answer
+phase app2 ["Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148","secure",true,"crypto",true,402,812,"edges","0px","34px","encoder","function","phone",true,"home",false]
+FAIL still logged in 
+FAIL trips still there 
+FAIL app2 took too long
+Safari opened
+PASS no errors in the pages []
+phase web1 ["Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1","secure",true,"crypto",true,402,714,"edges","0px","0px","encoder","function","phone",false,"home",false]
+PASS sign-up page 
+PASS home opened 
+PASS nothing overlaps on home []
+PASS layout home []
+PASS layout trips []
+PASS layout todo []
+PASS layout me []
+PASS no errors in the pages []
+phase web2 ["Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1","secure",true,"crypto",true,402,714,"edges","0px","0px","encoder","function","phone",false,"home",false]
+PASS still logged in 
+PASS trips still there 
+FAIL web2 took too long
+5 problems

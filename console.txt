@@ -1,0 +1,39 @@
+2026-12-25 13:07:46.320 App[23504:74245] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/C64CD6DE-06DF-4E9D-9CE0-084F51672E89/data/Containers/Data/Application/2B3D9AF0-2287-4FE9-BDCD-81112280E6ED/Library/Cookies/com.plansytrip.test.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  To Native ->  Filesystem rmdir 35813534
+⚡️  To Native ->  LocalNotifications createChannel 35813535
+⚡️  To Native ->  LocalNotifications createChannel 35813536
+⚡️  To Native ->  LocalNotifications createChannel 35813537
+⚡️  To Native ->  LocalNotifications createChannel 35813538
+⚡️  To Native ->  LocalNotifications createChannel 35813539
+⚡️  To Native ->  LocalNotifications createChannel 35813540
+⚡️  To Native ->  LocalNotifications createChannel 35813541
+ERROR MESSAGE:  {"errorMessage":"'rmdir' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/C64CD6DE-06DF-4E9D-9CE0-084F51672E89\/data\/Containers\/Data\/Application\/2B3D9AF0-2287-4FE9-BDCD-81112280E6ED\/Library\/Caches\/out\/'  does not exist.","message":"'rmdir' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/C64CD6DE-06DF-4E9D-9CE0-084F51672E89\/data\/Containers\/Data\/Application\/2B3D9AF0-2287-4FE9-BDCD-81112280E6ED\/Library\/Cac
+ERROR MESSAGE:  {"code":"UNIMPLEMENTED","message":"not implemented","errorMessage":"not implemented","data":{}}
+ERROR MESSAGE:  {"code":"UNIMPLEMENTED","message":"not implemented","errorMessage":"not implemented","data":{}}
+ERROR MESSAGE:  {"code":"UNIMPLEMENTED","message":"not implemented","errorMessage":"not implemented","data":{}}
+ERROR MESSAGE:  {"code":"UNIMPLEMENTED","message":"not implemented","errorMessage":"not implemented","data":{}}
+ERROR MESSAGE:  {"message":"not implemented","code":"UNIMPLEMENTED","data":{},"errorMessage":"not implemented"}
+ERROR MESSAGE:  {"message":"not implemented","code":"UNIMPLEMENTED","data":{},"errorMessage":"not implemented"}
+ERROR MESSAGE:  {"message":"not implemented","code":"UNIMPLEMENTED","data":{},"errorMessage":"not implemented"}
+⚡️  To Native ->  LocalNotifications addListener 35813542
+⚡️  To Native ->  LocalNotifications addListener 35813543
+⚡️  To Native ->  App addListener 35813544
+⚡️  WebView loaded
+⚡️  [log] - SELF at 1 ["capacitor://localhost","complete",true,true,52,null,402,812,"rgb(255, 255, 255)"]
+⚡️  To Native ->  LocalNotifications getPending 35813545
+⚡️  [error] - {"errorMessage":"'rmdir' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/C64CD6DE-06DF-4E9D-9CE0-084F51672E89/data/Containers/Data/Application/2B3D9AF0-2287-4FE9-BDCD-81112280E6ED/Library/Caches/out/'  does not exist.","message":"'rmdir' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/C64CD6DE-06DF-4E9D-9CE0-084F51672E89/data/Containers/Data/Application/2B3D9AF0-2287-4FE9-BDCD-81112280E6ED/Library/Caches/out/'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  [error] - {"code":"UNIMPLEMENTED","message":"not implemented","errorMessage":"not implemented","data":{}}
+⚡️  [error] - {"code":"UNIMPLEMENTED","message":"not implemented","errorMessage":"not implemented","data":{}}
+⚡️  [error] - {"code":"UNIMPLEMENTED","message":"not implemented","errorMessage":"not implemented","data":{}}
+⚡️  [error] - {"code":"UNIMPLEMENTED","message":"not implemented","errorMessage":"not implemented","data":{}}
+⚡️  [error] - {"message":"not implemented","code":"UNIMPLEMENTED","data":{},"errorMessage":"not implemented"}
+⚡️  [error] - {"message":"not implemented","code":"UNIMPLEMENTED","data":{},"errorMessage":"not implemented"}
+⚡️  [error] - {"message":"not implemented","code":"UNIMPLEMENTED","data":{},"errorMessage":"not implemented"}
+⚡️  [log] - SELF at 5 ["capacitor://localhost","complete",true,true,52,null,402,812,"rgb(255, 255, 255)"]
+⚡️  [log] - SELF at 15 ["capacitor://localhost","complete",true,true,52,null,402,812,"rgb(255, 255, 255)"]
+num of pending notifications 0
+[]
+⚡️  TO JS {"notifications":[]}
+⚡️  [log] - SELF at 60 ["capacitor://localhost","complete",true,true,16618,null,402,812,"rgb(255, 255, 255)"]
+com.plansytrip.test: 23504
