@@ -14,6 +14,10 @@ r('<title>Plansy Trip</title>','''<title>Plansy Trip</title>
 <meta name="apple-mobile-web-app-title" content="Plansy Trip"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#12122b" media="(prefers-color-scheme:dark)">''')
 r('<script src="data.js"></script>','<script src="web.js"></script>\n<script src="data.js"></script>')
+f=open(O+'/film.js',encoding='utf8').read()
+for a,b in json.load(open(H+'film-fix.json',encoding='utf8')):
+    assert f.count(a)==1,a;f=f.replace(a,b)
+open(O+'/film.js','w',encoding='utf8').write(f)
 open(O+'/index.html','w',encoding='utf8').write(h)
 json.dump({'name':'Plansy Trip','short_name':'Plansy Trip','description':'Plan trips together. Test version.','id':'./','start_url':'./','scope':'./','display':'standalone','orientation':'portrait','background_color':'#ffffff','theme_color':'#2447f0','icons':[{'src':'icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icon-512.png','sizes':'512x512','type':'image/png'}]},open(O+'/manifest.webmanifest','w'))
 F=sorted(os.path.relpath(os.path.join(d,f),O) for d,_,L in os.walk(O) for f in L);V=hashlib.sha256(b''.join(open(O+'/'+f,'rb').read() for f in F)).hexdigest()[:12]
