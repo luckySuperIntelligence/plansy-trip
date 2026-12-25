@@ -1,3 +1,18 @@
-[["while(e.encodeQueueSize>5)await wait(4);","{let q0=e.encodeQueueSize,t1=performance.now();while(e.encodeQueueSize>lim){if(bad)throw bad;if(ctl.stop)break;await wait(4);const z=performance.now();if(e.encodeQueueSize<q0){q0=e.encodeQueueSize;t1=z}else if(z-t1>600&&lim<32)lim+=9;else if(z-t1>25e3){try{e.close()}catch{}throw{why:'stall'}}}}"],
-["e.configure(q);const n=Math.round(F.dur*FPS);","e.configure(q);let lim=5;const n=Math.round(F.dur*FPS);"],
-["await e.flush();e.close();if(bad)throw bad;mux.finalize();","await Promise.race([e.flush(),wait(9e4).then(()=>{try{e.close()}catch{}throw{why:'stall'}})]);e.close();if(bad)throw bad;mux.finalize();"]]
+[
+[
+"while(e.encodeQueueSize>5)await wait(4);",
+"{let q0=e.encodeQueueSize,t1=performance.now();while(e.encodeQueueSize>lim){if(bad)throw bad;if(ctl.stop)break;await wait(4);const z=performance.now();if(e.encodeQueueSize<q0){q0=e.encodeQueueSize;t1=z}else if(z-t1>600&&lim<32)lim+=9;else if(z-t1>25e3){try{e.close()}catch{}throw{why:'stall'}}}}"
+],
+[
+"e.configure(q);const n=Math.round(F.dur*FPS);",
+"e.configure(q);let lim=5;const n=Math.round(F.dur*FPS);"
+],
+[
+"await e.flush();e.close();if(bad)throw bad;mux.finalize();",
+"await Promise.race([e.flush(),wait(9e4).then(()=>{try{e.close()}catch{}throw{why:'stall'}})]);e.close();if(bad)throw bad;mux.finalize();"
+],
+[
+"async function make(F,b,cv,onp,ctl){let err;for(const way of['','prefer-software','rec'])try{return await make1(F,b,cv,onp,ctl,way)}",
+"// a finished film must open again before we call it ready\nconst plays=(b,d)=>new Promise(ok=>{const v=document.createElement('video'),u=URL.createObjectURL(b),f=x=>{clearTimeout(t);v.removeAttribute('src');URL.revokeObjectURL(u);ok(x)},t=setTimeout(()=>f(b.size>2e4*d),9e3);v.muted=true;v.playsInline=true;v.preload='metadata';v.onloadedmetadata=()=>f(v.videoWidth>0&&(!isFinite(v.duration)||v.duration>d*.6));v.onerror=()=>f(false);v.src=u});\nasync function make(F,b,cv,onp,ctl){let err;for(const way of['','prefer-software','rec'])try{const r=await make1(F,b,cv,onp,ctl,way);if(r&&!await plays(r.blob,F.dur))throw{why:'broken'};return r}"
+]
+]
