@@ -1,0 +1,76 @@
+// What a place is for, and the world the app paints for it.
+// code: label, scene, colour for buttons, words people may type, things to do (name~US dollars), things to pack (name~why)
+const KIND={
+h:['Hill station','xhills','#1f7a3d',/hill|coffee|tea (estate|garden)|valley|viewpoint|misty|cool weather|ghat/,'Sunrise from the highest viewpoint~0;Coffee or tea garden walk~3;Bonfire night~12;Village market and local food~5','Light jacket~Evenings turn cold;Motion sickness tablets~For the winding roads'],
+b:['Beach','xbeach','#0a6f9c',/beach|coast|sea|surf|shore|ocean|samudra/,'Sunrise walk by the water~0;Swim where lifeguards are~0;Seafood lunch by the shore~10;Boat ride~8','Sunscreen and hats~For everyone;Spare clothes and slippers~Sand gets everywhere'],
+i:['Island','isle','#007a87',/island|isle|atoll|lagoon|archipelago/,'Snorkelling trip~25;Island hopping by boat~30;Kayak at sunset~12;One day with no plan~0','Waterproof phone pouch~For the boat;Cash~Few machines on small islands'],
+d:['Temple or holy place','devo','#b5451b',/temple|devot|holy|pilgrim|church|mosque|masjid|gurudwara|dargah|shrine|darshan|spiritual|umrah|hajj|god|puja|yatra|math|ashram/,'Early visit before the crowd~0;Evening prayers together~0;Walk through the old streets~0;Meal at the community kitchen~1','Clothes that cover shoulders and knees~Asked for at many holy places;Easy slip-on footwear~You will take them off often'],
+f:['Waterfall','falls','#0b6f72',/water ?fall|\bfalls?\b|cascade|jalapatham/,'Walk down to the falls~2;Picnic on the rocks~6;Swim only where it is allowed~0;Photo from the top viewpoint~0','Shoes that grip~Wet rocks are slippery;Towel and dry clothes~You will get wet'],
+l:['Lake or river','lake','#2563a8',/lake|river|backwater|boat|dam|reservoir|fjord|houseboat|godavari|krishna|canal/,'Boat ride together~8;Sunset from the bank~0;Fresh fish lunch~9;Cycle around the water~5','Mosquito repellent~For the evenings;Light rain jacket~Useful on the boat'],
+w:['Forest','forest','#1d6b4a',/forest|jungle|rainforest|eco|woods|nature/,'Guided nature walk~8;Birds at first light~5;Tree house or forest stay~20;Night sounds walk with a guide~8','Insect repellent~Needed day and night;Torch~Paths are dark'],
+t:['Fort, palace or old town','heritage','#b23c40',/fort|palace|histor|heritage|museum|ruin|old town|monument|castle|kingdom|architecture/,'Walk with a local guide~10;Light and sound show~5;Old bazaar in the evening~0;Sunset from the walls~2','Comfortable shoes~Long walks on stone;Water bottles~Little shade inside'],
+m:['Family visit or personal','home','#b3472b',/famil|personal|relative|home ?town|village|native|cousin|grand|friend|wedding|marriage|birthday|reunion|function|engagement|anniversary/,'Lunch with everyone at one table~6;Old places from childhood~0;Family photo, same pose as before~0;Games night~0','Gifts for the hosts~One small thing each;Old photos~To look at together'],
+k:['Mountains and trekking','trek','#2c5fd9',/mountain|trek|peak|summit|himalaya|base camp|climb/,'Main trek with a local guide~20;Sunrise point~0;Short walk to warm up~0;Star gazing~0','Trekking shoes~Already worn in;First aid and rain cover~Weather changes fast'],
+n:['Snow','xsnow','#1d4fa8',/snow|ski|ice|glacier|winter|cold/,'Snow play and sledging~10;Beginner ski lesson~30;Hot soup stop~4;Cable car ride~12','Thermals, gloves and cap~For each person;Snow boots~Can be rented there'],
+e:['Desert','desert','#b34a1b',/desert|dune|sand|camel|oasis/,'Dunes at sunset~0;Camel ride~10;Night in a desert camp~35;Star gazing~0','Scarf and sunglasses~For wind and sun;Warm layer~Nights are cold'],
+c:['City, food and shopping','city','#b81d52',/city|shop|mall|skyline|nightlife|urban|metro|downtown|business/,'Food walk~12;Main market~0;City view after dark~15;Hop-on bus or metro day~8','Power bank~Long days out;Small day bag~Keep valuables close'],
+s:['Wildlife','safari','#8a5a12',/wild ?life|safari|tiger|zoo|sanctuary|bird|elephant|national park|reserve/,'Morning safari, book early~25;Evening safari~25;Bird watching walk~6;Visitor centre~2','Dull-coloured clothes~Bright ones disturb animals;Binoculars~Share one pair'],
+v:['Caves','cave','#5b4a9e',/cave|guha|cavern|underground|grotto/,'Guided cave walk~4;Photos at the cave mouth~0;Look at the rock shapes~0;Tea stop outside~2','Torch~One for each family;Shoes that grip~Floors are wet'],
+a:['Adventure','adv','#0b7563',/adventure|raft|bungee|zip|paraglid|dive|scuba|rock climb|sport/,'River rafting~18;Zip line~12;Paragliding~35;Cycling trail~8','Sports shoes~With a strap;Change of clothes~For after the water'],
+j:['Camping','camp','#39448f',/camp|tent|bonfire|caravan/,'Campfire and songs~8;Cook dinner together~6;Star gazing~0;Morning walk~0','Tents and sleeping bags~Check what is provided;Torch and lighter~Keep them handy'],
+o:['Food trip','food','#8c1d3f',/food|eat|biryani|restaurant|culinary|street food|taste|wine/,'Street food walk~10;Cook with a local~20;Breakfast place locals love~4;Sweet shop tour~4','Stomach medicines~Just in case;Empty boxes~For what you bring home'],
+p:['Theme park and fun','park','#b02f74',/park|theme|rides|disney|water ?park|kids|fun|amusement/,'Full day at the park~40;Water rides~15;Evening parade or show~0;Ice cream break~4','Spare clothes~For water rides;Meeting point card~In each child’s pocket'],
+r:['Short break or road trip','hike','#9a5a00',/routine|normal|break|getaway|weekend|road ?trip|relax|rest|picnic|drive|simple|long ride|hike|trail/,'Long breakfast, no alarm~5;Evening walk~0;Stop wherever looks good~0;Movie or games night~0','Snacks for the road~For the car;Phone holder and charger~For the driver']};
+const KORD='hbidflwtmkne csvajopr'.replace(' ','').split('');
+// a trip saved before kinds existed only knows its picture
+const KOF={beach:'b',xbeach:'b',mount:'k',snow:'n',xsnow:'n',city:'c',desert:'e',hills:'h',xhills:'h',lagoon:'i',isle:'i',heritage:'t',in:'t',it:'t',fr:'c',us:'c',ae:'c',gr:'i',ch:'n',sa:'e',jp:'d',th:'d',es:'d',tr:'d'};for(const k of KORD)KOF[KIND[k][1]]??=k;
+const MOODK={hills:'h',snow:'n',beach:'b',mount:'kh',lagoon:'i',heritage:'t',devo:'d',desert:'e',city:'c',trek:'k',adv:'a',forest:'w',safari:'s',camp:'j',food:'o',park:'p',hike:'r',home:'m'};
+const STRONG='trek adv safari camp food park hike home'.split(' ');// ideas about what you do, not where
+const FAMOUS={Paris:'fr',Agra:'in','New York':'us',Rome:'it',Dubai:'ae',Santorini:'gr',Mykonos:'gr',Riyadh:'sa',Zermatt:'ch',Interlaken:'ch',Grindelwald:'ch',Kyoto:'jp',Nara:'jp',Bangkok:'th'};
+const holy=(n,cc)=>/velankanni|old goa|church|basilica|cathedral|abbey|chapel|monastery of/i.test(n)?'es':/ajmer|nagore|mosque|dargah|masjid/i.test(n)?'tr':'JP CN TW KR'.includes(cc)?'jp':'TH LA MM KH VN LK BT'.includes(cc)?'th':'IL PS VA'.includes(cc)?'heritage':'IN NP MU FJ ID'.includes(cc)?'devo':MUS.includes(cc)?'tr':CHR.includes(cc)?'es':'devo';
+const sceneOf=(k,n='',cc='')=>FAMOUS[n]&&'ctdine'.includes(k)&&!(k=='c'&&n=='Agra')?FAMOUS[n]:k=='d'?holy(n,cc):KIND[k]?.[1]||'hike';
+const kindFrom=s=>{s=s.toLowerCase();return KORD.find(k=>KIND[k][3].test(s))||''};
+
+/* ---------- places ---------- */
+// spots.js is big, so it comes in quietly after the first screen
+let SPOT=null,spotWait=null;
+const pln=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’‘`]/g,'').replace(/[^a-z0-9\u0c00-\u0c7f]+/g,' ').trim();
+const loadSpots=()=>spotWait??=new Promise(ok=>{const s=document.createElement('script');s.src='spots.js';s.onload=()=>{SPOT=SPOTRAW.split('\n').map((l,i)=>{const[n,cc,x,y,k,al]=l.split('|');return{n,cc,lat:+x,lon:+y,k:k||'',al,i,p:pln(n),q:al?al.split('/').map(pln):0}});SPOTRAW='';ok(SPOT)};s.onerror=()=>{spotWait=null;ok(null)};document.head.append(s)});
+// small spelling mistakes: one letter off in short names, two in long ones
+const off=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const r=[i];let lo=i;for(let j=1;j<=b.length;j++){r[j]=Math.min(p[j]+1,r[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));lo=Math.min(lo,r[j])}if(lo>m)return 9;p=r}return p[b.length]};
+const seek=(q,me)=>{const p=pln(q);if(!p||!SPOT)return[];const hit=(s,t)=>t==p?0:t.startsWith(p)?1:t.includes(' '+p)?2:p.length>3&&t.includes(p)?3:9,o=[];
+  for(const s of SPOT){let h=hit(s,s.p);if(s.q)for(const a of s.q)h=Math.min(h,hit(s,a));if(h<9)o.push([s,h*40+(s.i<SPOTCUR?0:34)+(s.k?0:s.i>38500?9:4)-(me&&s.cc==me.cc?30:0)+Math.min(20,s.i/4000)])}
+  o.sort((a,b)=>a[1]-b[1]);if(p.length>3&&!o.some(x=>x[1]<110)){const m=p.length>6?2:1;for(const s of SPOT){let d=s.p[0]==p[0]||p.length>6?off(p,s.p,m):9;if(d>m&&s.q)for(const a of s.q)d=Math.min(d,off(p,a,m));if(d>m&&s.p.includes(' ')&&s.i<SPOTCUR)d=off(p,s.p.split(' ')[0],m);if(d<=m)o.push([s,d*50+(s.i<SPOTCUR?0:60)-(me&&s.cc==me.cc?40:0)+s.i/4000])}o.sort((a,b)=>a[1]-b[1]);o.near=1}
+  const l=(o.some(x=>x[1]<80)?o.filter(x=>x[1]<120):o).map(x=>x[0]);l.near=o.near;return l};
+// well-known sights around a place, nearest and best known first
+const kmTo=(a,b)=>{const r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const around=(c,r=75)=>!SPOT||c.lat==null?[]:SPOT.filter(s=>s.k&&!(s.k=='c')&&Math.abs(s.lat-c.lat)<1&&s.p!=pln(c.n)).map(s=>[s,kmTo(c,s)]).filter(x=>x[1]<=r).sort((a,b)=>(a[1]*.6+Math.min(60,a[0].i/400)-(a[0].i<SPOTCUR?30:0))-(b[1]*.6+Math.min(60,b[0].i/400)-(b[0].i<SPOTCUR?30:0))).slice(0,9).map(([s,d])=>({n:s.n,k:s.k,d:Math.max(1,Math.round(d))}));
+
+/* ---------- three more landscapes ---------- */
+Object.assign(CT,{falls:{like:'hills',air:'bird'},lake:{like:'lagoon',air:'bird'},cave:{like:'hills',air:'spark'}});
+Object.assign(PAL,{
+falls:{s1:'#39b5c9',s2:'#e6fbe4',sun:'#fff3b0',far:'#86c9a4',mid:'#2f9460',dk:'#1f6f4b',gr:'#74bf5c',fg:'#3b8a4b'},
+lake:{s1:'#ff9d6b',s2:'#ffeec7',sun:'#fffbe6',far:'#4fa9b8',mid:'#1f7f78',dk:'#155f5d',gr:'#a6cf6c',fg:'#5d9a4e'},
+cave:{s1:'#2b2359',s2:'#8f78c9',sun:'#ffe9b8',far:'#5b4d91',mid:'#4a3d7c',dk:'#352a61',gr:'#75649f',fg:'#423568'}});
+Object.assign(LAND,{
+falls(x,u){const{c,P,R,O,M,t}=u;P([[x-168,M+6],[x-150,M-150],[x-112,M-182],[x-58,M-172],[x-34,M-196],[x+42,M-192],[x+66,M-170],[x+120,M-180],[x+152,M-140],[x+170,M+6]],'#5d6f78');P([[x+42,M-192],[x+66,M-170],[x+120,M-180],[x+152,M-140],[x+170,M+6],[x+60,M+6]],'#4a5a64');for(const[a,b,w]of[[-146,-120,34],[-128,-60,44],[92,-104,40],[112,-44,38]])R(x+a,M+b,w,7,'#3d4c56',3);
+  for(const[X,y,r]of[[-128,-176,30],[-92,-186,26],[-58,-182,18],[70,-184,20],[100,-188,28],[134,-160,26]]){O(x+X,M+y,r,'#1f7a43',r*.72);O(x+X-6,M+y-7,r*.6,'#3fa35a',r*.42)}
+  c.save();c.beginPath();c.moveTo(x-34,M-192);c.lineTo(x+42,M-190);c.lineTo(x+30,M-112);c.lineTo(x+60,M-104);c.lineTo(x+66,M+2);c.lineTo(x-58,M+2);c.lineTo(x-48,M-104);c.lineTo(x-26,M-112);c.closePath();c.clip();R(x-62,M-196,132,202,'#bfeffa');for(let i=0;i<15;i++){const X=x-58+i*8.6,f=mod(t*120+rnd(i,81)*200,200);c.globalAlpha=.9;R(X,M-200+f-60,4.4,64,'#fff',3);R(X,M-200+f-200,4.4,74,'#fff',3);c.globalAlpha=1}R(x-62,M-112,132,9,'#e9fbff',4);c.restore();
+  O(x+4,M+6,104,'#48bfd4',16);for(let i=0;i<9;i++){const a=mod(t*.5+i/9,1);c.globalAlpha=(1-a)*.75;O(x-52+i*14,M-2-a*26,9+a*13,'#fff')}c.globalAlpha=.42;c.lineWidth=5;[['#ff6b6b',74],['#ffd75e',68],['#6be39b',62],['#6bb8ff',56]].forEach(([q,r])=>{c.strokeStyle=q;c.beginPath();c.arc(x+38,M+2,r,Math.PI*1.05,Math.PI*1.82);c.stroke()});c.globalAlpha=1;
+  for(const[X,w]of[[-96,22],[-74,14],[78,18],[104,26]]){O(x+X,M+4,w,'#6f808a',w*.55);O(x+X-4,M-1,w*.6,'#8c9ba3',w*.3)}for(const[X,i]of[[-104,0],[-88,3]])face(c,x+X,M-16,8,CREW[i],O)},
+lake(x,u){const{c,P,R,O,M,t}=u,b=Math.sin(t*1.3)*1.6,y=M-9+b;const g=c.createLinearGradient(0,M-34,0,M+18);g.addColorStop(0,'#4fa9b8');g.addColorStop(1,'#2f8f9c');c.fillStyle=g;c.fillRect(x-420,M-36,840,50);c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1.8;c.lineCap='round';for(let i=0;i<22;i++){const X=x-400+mod(rnd(i,83)*800+t*9,800),Y=M-30+rnd(i,84)*38;c.beginPath();c.moveTo(X,Y);c.lineTo(X+12+rnd(i,85)*20,Y);c.stroke()}
+  for(const[X,h]of[[-166,140],[-138,108],[142,150],[170,112]])u.palm(x+X,M-18,h,X<0?'#1a6b55':'#1f7f5f');O(x-156,M-14,50,'#3f9460',11);O(x+160,M-14,48,'#3f9460',11);
+  // a houseboat with a woven roof
+  P([[x-108,y-14],[x+104,y-14],[x+124,y-26],[x+92,y+10],[x-90,y+10],[x-126,y-26]],'#5a3320');R(x-104,y-15,206,5,'#e0a25f',2);R(x-78,y-50,146,36,'#f3d9a4');for(let i=0;i<6;i++){R(x-72+i*24,y-45,17,24,'#6b3f22',2);R(x-70+i*24,y-43,13,20,i%2?'#ffe08a':'#ffcf5e',2)}
+  c.beginPath();c.moveTo(x-96,y-46);c.quadraticCurveTo(x-90,y-96,x-34,y-98);c.lineTo(x+26,y-98);c.quadraticCurveTo(x+80,y-96,x+86,y-46);c.closePath();c.fillStyle='#c98f4c';c.fill();c.save();c.clip();c.strokeStyle='#a9703a';c.lineWidth=2;for(let i=-9;i<12;i++){c.beginPath();c.moveTo(x+i*13,y-46);c.lineTo(x+i*10+12,y-100);c.stroke()}for(let i=0;i<4;i++)R(x-100,y-60-i*13,200,2,'#e6b878');c.restore();c.beginPath();c.ellipse(x-4,y-72,20,16,0,Math.PI,0);c.fillStyle='#5a3320';c.fill();
+  for(const[X,i]of[[84,0],[98,3],[-88,2]])face(c,x+X,y-24,8,CREW[i],O);const s=Math.sin(t*1.1)*5;c.strokeStyle='#5a3320';c.lineWidth=2.5;c.beginPath();c.moveTo(x+112,y-60);c.lineTo(x+124+s,y+14);c.stroke()},
+cave(x,u){const{c,P,R,O,M,t}=u;P([[x-176,M+6],[x-158,M-96],[x-112,M-168],[x-44,M-212],[x+40,M-204],[x+118,M-158],[x+160,M-84],[x+176,M+6]],'#4c3f7e');P([[x+40,M-204],[x+118,M-158],[x+160,M-84],[x+176,M+6],[x+112,M+6],[x+92,M-96]],'#3b2f69');for(const[X,y,r]of[[-112,-166,24],[-58,-204,26],[14,-206,22],[86,-176,22]])O(x+X,M+y,r,'#2f8a66',r*.5);
+  c.save();c.beginPath();c.moveTo(x-112,M+6);c.quadraticCurveTo(x-122,M-96,x-58,M-142);c.quadraticCurveTo(x,M-176,x+58,M-138);c.quadraticCurveTo(x+116,M-90,x+106,M+6);c.closePath();c.fillStyle='#1d1440';c.fill();c.clip();
+  const f=.5+Math.sin(t*5)*.04,g=c.createRadialGradient(x+4,M-40,8,x+4,M-52,128);g.addColorStop(0,'rgba(255,196,92,'+(f+.42)+')');g.addColorStop(.5,'rgba(255,132,72,'+f+')');g.addColorStop(1,'rgba(120,50,130,0)');c.fillStyle=g;c.fillRect(x-130,M-180,260,190);
+  for(let i=0;i<15;i++){const X=x-104+i*15,z=rnd(i,86),top=M-160+Math.abs(X-x)*.34;P([[X-9,top-30],[X+9,top-30],[X+z*3,top+22+z*46]],i%2?'#6a4a8c':'#8a5d94')}for(let i=0;i<11;i++){const X=x-98+i*20,z=rnd(i,87);P([[X-10,M+8],[X+10,M+8],[X,M-12-z*34]],i%2?'#7a4f80':'#5c3f7a')}
+  O(x+2,M+3,58,'#2a9ab0',7);O(x-8,M+1,26,'#7fe3ee',2.4);c.restore();
+  for(const[X,i]of[[-36,0],[-14,3],[34,1],[54,2]]){R(x+X-7,M-16,14,20,['#ff5a3c','#ffc928','#12b5a6','#2447f0'][i%4],4);face(c,x+X,M-24,9,CREW[i],O)}c.globalAlpha=.3;O(x+10,M-34,20,'#ffe066');c.globalAlpha=1;R(x+8,M-30,4,14,'#5a3320',1);O(x+10,M-34,6,'#ffe066',8)}});
+Object.assign(FILL,{
+falls(x,i,z,u){const{O,M}=u;O(x,M+18,112,'#2f9460',58+z*30);for(const j of[-44,-12,24,52])u.pine(x+j,M-22+Math.abs(j)*.3,54+rnd(i+j,88)*36,'#1f7a4d','#165c3b')},
+lake(x,i,z,u){const{R,O,M}=u;R(x-100,M-36,200,50,'#3a9aa8');O(x,M-8,74,'#4f9f58',13);u.palm(x-22,M-14,86+z*44,'#1a6b55');if(z>.3)u.palm(x+24,M-12,70+z*30,'#23856a')},
+cave(x,i,z,u){const{P,O,M}=u;P([[x-104,M+6],[x-66,M-62-z*50],[x+6,M-92-z*50],[x+70,M-52-z*30],[x+110,M+6]],'#463a78');P([[x+6,M-92-z*50],[x+70,M-52-z*30],[x+110,M+6],[x+30,M+6]],'#382d64');O(x-10,M-88-z*48,22,'#2f8a66',9)}});
